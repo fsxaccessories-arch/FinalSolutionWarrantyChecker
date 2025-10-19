@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FinalSolution - Warranty Checker</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #f4f4f4;
+  padding: 20px;
+  text-align: center;
+}
+.container {
+  background: #fff;
+  padding: 20px;
+  border-radius: 10px;
+  max-width: 400px;
+  margin: auto;
+  box-shadow: 0 0 10px rgba(0,0,0,0.2);
+}
+h1 { font-size: 24px; margin-bottom: 5px; }
+.logo { font-size: 26px; font-weight: bold; margin-bottom: -5px; }
+input, select, button {
+  width: 100%;
+  padding: 10px;
+  margin-top: 10px;
+  font-size: 16px;
+}
+button {
+  background: black;
+  color: white;
+  border: none;
+  cursor: pointer;
+  border-radius: 5px;
+}
+.result {
+  margin-top: 15px;
+  font-size: 18px;
+  font-weight: bold;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div class="logo">FinalSolution</div>
+  <h1>Warranty Checker</h1>
+
+  <label>Purchase Date:</label>
+  <input type="date" id="purchaseDate">
+
+  <label>Warranty:</label>
+  <select id="warrantySelect">
+    <option value="3">3 Months</option>
+    <option value="6">6 Months</option>
+    <option value="12">1 Year</option>
+  </select>
+
+  <button onclick="checkWarranty()">Check Warranty</button>
+
+  <div id="output" class="result"></div>
+</div>
+
+<script>
+function checkWarranty() {
+  const purchaseDate = new Date(document.getElementById("purchaseDate").value);
+  const months = parseInt(document.getElementById("warrantySelect").value);
+  const expiryDate = new Date(purchaseDate.setMonth(purchaseDate.getMonth() + months));
+  const today = new Date();
+
+  let status = today <= expiryDate ? "✅ Warranty VALID" : "❌ Warranty EXPIRED";
+
+  document.getElementById("output").innerHTML =
+    `Warranty Status: ${status}<br>Expiry Date: ${expiryDate.toDateString()}`;
+}
+</script>
+
+</body>
+</html>
